@@ -54,7 +54,7 @@ public class ProdutosDAO {
     }
     
     public ArrayList<ProdutosDTO> listarProdutos(){
-        String sql = "SELECT * FROM produtos";
+        String sql = "SELECT * FROM produtos WHERE status = 'vendido'";
         conn = new conectaDAO().connectDB();
         ArrayList<ProdutosDTO> listagem = new ArrayList<>();
         
@@ -68,7 +68,6 @@ public class ProdutosDAO {
             produto.setNome(resultset.getString("nome"));
             produto.setValor(resultset.getInt("valor"));
             produto.setStatus(resultset.getString("status"));
-
             listagem.add(produto);
             }
         }catch (Exception e){
